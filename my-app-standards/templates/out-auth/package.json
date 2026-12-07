@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs",
+    "build": "pnpm run licenses && pnpm data && <フレームワークのビルド>"
+  }
+}

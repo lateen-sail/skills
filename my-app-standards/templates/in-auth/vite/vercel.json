@@ -1,0 +1,13 @@
+{
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
+  "rewrites": [
+    { "source": "/<app>", "destination": "/<app>/index.html" },
+    { "source": "/<app>/(.*)", "destination": "/<app>/index.html" }
+  ]
+}

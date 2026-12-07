@@ -1,0 +1,521 @@
+openapi: 3.1.1
+info:
+  title: <アプリ> API
+  version: 0.1.0
+  description: tasks をアプリの集まりの名前に置き換え、必要な操作と失敗応答を選んで使う。
+paths:
+  /api/tasks:
+    get:
+      summary: 一覧を取得する
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskList'
+              example:
+                value:
+                - &id001
+                  id: task-1
+                  name: 資料を確認する
+                  createdAt: '2026-01-01T00:00:00Z'
+                  durationMs: 1500
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '502':
+          $ref: '#/components/responses/Error502'
+        '504':
+          $ref: '#/components/responses/Error504'
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+        description: 1回に返す件数の上限はアプリに合わせて決める
+      - name: cursor
+        in: query
+        schema:
+          type: string
+    post:
+      summary: API が ID を決めて作成する
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+              example: *id001
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '502':
+          $ref: '#/components/responses/Error502'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '409':
+          $ref: '#/components/responses/Error409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskInput'
+  /api/tasks/{taskId}:
+    parameters: &id002
+    - name: taskId
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: 1件を取得する
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+              example: *id001
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '502':
+          $ref: '#/components/responses/Error502'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '404':
+          $ref: '#/components/responses/Error404'
+    put:
+      summary: 呼び出し側が ID を決めて作成する
+      responses:
+        '201':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+              example: *id001
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '502':
+          $ref: '#/components/responses/Error502'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '409':
+          $ref: '#/components/responses/Error409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskInput'
+    patch:
+      summary: 一部を更新する
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+              example:
+                id: task-1
+                name: 資料を再確認する
+                createdAt: '2026-01-01T00:00:00Z'
+                durationMs: 1500
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '502':
+          $ref: '#/components/responses/Error502'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/TaskPatch'
+    delete:
+      summary: 削除する。対象がなくても同じ結果を返す
+      responses:
+        '204':
+          description: 成功
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '502':
+          $ref: '#/components/responses/Error502'
+        '504':
+          $ref: '#/components/responses/Error504'
+  /api/tasks/{taskId}:archive:
+    parameters: *id002
+    post:
+      summary: 操作を完了して結果を返す
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+              example: *id001
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '502':
+          $ref: '#/components/responses/Error502'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+  /api/tasks/{taskId}:export:
+    parameters: *id002
+    post:
+      summary: 時間のかかる操作を受け付ける
+      responses:
+        '202':
+          description: 成功
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '502':
+          $ref: '#/components/responses/Error502'
+        '504':
+          $ref: '#/components/responses/Error504'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+components:
+  schemas:
+    Task:
+      type: object
+      required:
+      - id
+      - name
+      - createdAt
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          description: RFC 3339 の日時
+        durationMs:
+          type: integer
+          minimum: 0
+          description: 所要時間。単位はミリ秒
+      example: *id001
+    TaskInput:
+      type: object
+      additionalProperties: false
+      required:
+      - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+      example:
+        name: 資料を確認する
+    TaskPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+      example:
+        name: 資料を再確認する
+    TaskList:
+      type: object
+      required:
+      - value
+      properties:
+        value:
+          type: array
+          items:
+            $ref: '#/components/schemas/Task'
+        nextLink:
+          type: string
+          format: uri
+          description: 次ページの URL。最終ページでは省く
+      examples:
+      - value:
+        - *id001
+        nextLink: https://example.com/api/tasks?cursor=task-1
+      - value: []
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      - status
+      - detail
+      - code
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          description: エラーの種類を表す URI。説明ページがなければ about:blank
+        title:
+          type: string
+          description: 同じ種類では同じ短い説明
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+          description: 実際の HTTP ステータスと一致させる
+        detail:
+          type: string
+          description: 今回の失敗について利用者に見せる説明
+        code:
+          type: string
+          description: 画面の分岐に使う固定のエラーコード。Problem Details の拡張項目
+      example:
+        type: about:blank
+        title: Bad Request
+        status: 400
+        detail: 入力内容を確認してください。
+        code: INVALID_INPUT
+  responses:
+    Error400:
+      description: 入力の誤り
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Bad Request
+            status: 400
+            detail: 入力の誤り。
+            code: INVALID_INPUT
+    Error401:
+      description: ログインしていない
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Unauthorized
+            status: 401
+            detail: ログインしていない。
+            code: UNAUTHENTICATED
+    Error403:
+      description: 権限がない
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Forbidden
+            status: 403
+            detail: 権限がない。
+            code: FORBIDDEN
+    Error404:
+      description: 対象がない
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Not Found
+            status: 404
+            detail: 対象がない。
+            code: NOT_FOUND
+    Error409:
+      description: 現在の状態と合わない
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Conflict
+            status: 409
+            detail: 現在の状態と合わない。
+            code: CONFLICT
+    Error429:
+      description: 回数の上限を超えた
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+        Retry-After:
+          description: 再試行までの秒数
+          schema:
+            type: string
+          example: '60'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Too Many Requests
+            status: 429
+            detail: 回数の上限を超えた。
+            code: RATE_LIMITED
+    Error500:
+      description: アプリの誤り
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Internal Server Error
+            status: 500
+            detail: アプリの誤り。
+            code: INTERNAL_ERROR
+    Error502:
+      description: 外部 API の失敗
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Bad Gateway
+            status: 502
+            detail: 外部 API の失敗。
+            code: UPSTREAM_ERROR
+    Error504:
+      description: 外部 API の時間切れ
+      headers:
+        Cache-Control:
+          description: エラー応答を保存しない
+          schema:
+            type: string
+            const: no-store
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: about:blank
+            title: Gateway Timeout
+            status: 504
+            detail: 外部 API の時間切れ。
+            code: UPSTREAM_TIMEOUT

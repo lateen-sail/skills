@@ -1,0 +1,6 @@
+interface:
+  display_name: "アプリの共通の決まり"
+  short_description: "共通の決まりを参照・点検"
+  default_prompt: "$my-app-standards を使って、アプリに共通の決まりを当てはめるか点検してください。"
+policy:
+  allow_implicit_invocation: false

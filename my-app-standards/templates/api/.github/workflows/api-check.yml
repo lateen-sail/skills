@@ -1,0 +1,35 @@
+name: API check
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@<最新のメジャー版>
+      - uses: pnpm/action-setup@<最新のメジャー版>
+      - uses: actions/setup-node@<最新のメジャー版>
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:api
+        env:
+          VITE_<API>_BASE: <オリジン>
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="外部APIの定期チェックの失敗に対応する"
+          if [ -z "$(gh issue list --state open --search "in:title $title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" --label bug --body "外部APIの定期チェックが失敗した。実行ログから原因を確認する。$RUN_URL"
+          fi

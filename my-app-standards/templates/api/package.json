@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "dev:mock": "VITE_API_MOCKING=enabled vite",
+    "check:api": "tsx scripts/checkApi.ts"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  }
+}

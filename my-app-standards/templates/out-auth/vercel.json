@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "<app>.vercel.app" }],
+      "destination": "https://<app>.lateen-sail.dev/$1",
+      "permanent": true
+    }
+  ]
+}

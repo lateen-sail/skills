@@ -1,0 +1,31 @@
+{
+  "packageManager": "pnpm@<版>",
+  "engines": {
+    "node": "<メジャー版>.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "pnpm run licenses && next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --grep-invert \"@a11y|@vrt\"",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:vrt": "playwright test --grep @vrt --pass-with-no-tests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "size": "size-limit",
+    "lighthouse": "pnpm dlx @lhci/cli@<版> autorun",
+    "licenses": "node scripts/licenses.ts",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md,yml,yaml}": "prettier --write"
+  }
+}

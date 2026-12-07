@@ -1,0 +1,6 @@
+interface:
+  display_name: "アプリのドラフトを作成"
+  short_description: "アイデアからドラフトを作成"
+  default_prompt: "$my-app-draft を使って、アプリのアイデアからIssue化に必要なドラフトを作成してください。"
+policy:
+  allow_implicit_invocation: false

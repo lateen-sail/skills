@@ -1,0 +1,63 @@
+:root {
+  --ref-color-white: #ffffff;
+  --ref-color-black: #000000;
+  --ref-color-gray-50: <値>;
+  --ref-color-gray-100: <値>;
+  --ref-color-gray-200: <値>;
+  --ref-color-gray-400: <値>;
+  --ref-color-gray-600: <値>;
+  --ref-color-gray-900: <値>;
+  --ref-color-<主の色>-600: <値>;
+  --ref-color-red-600: <値>;
+
+  --ref-font-family-jp: "<日本語のフォント>", sans-serif;
+  --ref-font-family-en: "<英語のフォント>", var(--ref-font-family-jp);
+
+  --ref-radius-sm: 0.25rem;
+  --ref-radius-md: 0.5rem;
+  --ref-radius-lg: 0.75rem;
+
+  --ref-shadow-sm: <値>;
+  --ref-shadow-md: <値>;
+  --ref-shadow-lg: <値>;
+}
+
+:root {
+  --background: var(--ref-color-white);
+  --foreground: var(--ref-color-gray-900);
+  --card: var(--ref-color-white);
+  --card-foreground: var(--ref-color-gray-900);
+  --popover: var(--ref-color-white);
+  --popover-foreground: var(--ref-color-gray-900);
+  --primary: var(--ref-color-<主の色>-600);
+  --primary-foreground: var(--ref-color-white);
+  --secondary: var(--ref-color-gray-50);
+  --secondary-foreground: var(--ref-color-gray-900);
+  --muted: var(--ref-color-gray-100);
+  --muted-foreground: var(--ref-color-gray-600);
+  --accent: var(--ref-color-gray-50);
+  --accent-foreground: var(--ref-color-gray-900);
+  --destructive: var(--ref-color-red-600);
+  --border: var(--ref-color-gray-200);
+  --input: var(--ref-color-gray-200);
+  --ring: var(--ref-color-gray-400);
+  --chart-1: var(--ref-color-<グラフの色1>-600);
+  --chart-2: var(--ref-color-<グラフの色2>-600);
+  --chart-3: var(--ref-color-<グラフの色3>-600);
+  --chart-4: var(--ref-color-<グラフの色4>-600);
+  --chart-5: var(--ref-color-<グラフの色5>-600);
+  --sidebar: var(--ref-color-gray-50);
+  --sidebar-foreground: var(--ref-color-gray-900);
+  --sidebar-primary: var(--ref-color-<主の色>-600);
+  --sidebar-primary-foreground: var(--ref-color-white);
+  --sidebar-accent: var(--ref-color-gray-100);
+  --sidebar-accent-foreground: var(--ref-color-gray-900);
+  --sidebar-border: var(--ref-color-gray-200);
+  --sidebar-ring: var(--ref-color-gray-400);
+
+  --<意味の名前>: var(--ref-color-<色>-<段階>);
+}
+
+:root {
+  --sidebar-width: 16rem;
+}

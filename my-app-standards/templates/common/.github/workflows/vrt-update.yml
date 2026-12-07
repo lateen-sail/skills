@@ -1,0 +1,27 @@
+name: VRT update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vrt-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@<最新のメジャー版>
+      - uses: pnpm/action-setup@<最新のメジャー版>
+      - uses: actions/setup-node@<最新のメジャー版>
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:vrt --update-snapshots
+      - uses: actions/upload-artifact@<最新のメジャー版>
+        with:
+          name: vrt-snapshots
+          path: e2e/vrt.spec.ts-snapshots/
+          retention-days: 7
